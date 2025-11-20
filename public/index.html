@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SafeCheck URL Scanner</title>
+    <!-- Tipografía limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Estilos principales (replica del popup de la extensión) -->
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!--
+      SafeCheck Web - Interfaz principal
+      Conserva la estructura: Inicio, Analizando, Resultado (seguro/sospechoso/peligroso)
+    -->
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">🛡️</span>
+          <h1 class="brand-title">SafeCheck URL Scanner</h1>
+        </div>
+      </header>
+
+      <main class="card">
+        <!-- Estado: Inicio -->
+        <section id="state-start" class="state visible" aria-label="Inicio">
+          <p class="subtitle">Analiza seguridad de cualquier sitio web</p>
+          <div class="input-row">
+            <input id="urlInput" type="url" class="input" placeholder="https://ejemplo.com" aria-label="URL a analizar" />
+            <button id="startBtn" class="btn primary">Analizar URL</button>
+          </div>
+        </section>
+
+        <!-- Estado: Analizando -->
+        <section id="state-loading" class="state" aria-live="polite" aria-label="Analizando">
+          <p class="subtitle">Analizando...</p>
+          <div class="loading">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="loading-url" class="loading-url"></p>
+          </div>
+        </section>
+
+        <!-- Estado: Resultados -->
+        <section id="state-result" class="state" aria-label="Resultado">
+          <div id="result-card" class="result-card">
+            <div class="result-header">
+              <div id="result-icon" class="result-icon" aria-hidden="true"></div>
+              <h2 id="result-title" class="result-title"></h2>
+            </div>
+            <div class="score-wrap">
+              <span id="score" class="score"></span>
+            </div>
+            <p id="result-detail" class="result-detail"></p>
+          </div>
+          <div class="actions">
+            <button id="retryBtn" class="btn link">Volver a analizar</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">Powered by SafeCheck</footer>
+    </div>
+
+    <!-- Lógica del sitio -->
+    <script src="/app.js"></script>
+  </body>
+  </html>

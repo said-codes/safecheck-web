@@ -1,0 +1,105 @@
+/*
+  SafeCheck Web - Estilos
+  Replica el diseño del popup de la extensión con mejoras responsive y tipografía Inter.
+*/
+
+:root {
+  --bg: #0f141a;
+  --surface: #1a212b;
+  --surface-2: #202935;
+  --text: #e6edf3;
+  --muted: #9aa7b2;
+  --primary: #2f81f7;
+  --success: #2ea043;
+  --warning: #d29922;
+  --danger: #f85149;
+  --border: #2b3542;
+  --shadow: rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-icon { font-size: 22px; }
+.brand-title { font-size: 18px; font-weight: 700; margin: 0; color: var(--text); }
+
+.card {
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+.state { display: none; }
+.state.visible { display: block; }
+
+.subtitle { margin: 0 0 12px 0; color: var(--muted); font-size: 14px; }
+
+.input-row { display: flex; align-items: center; gap: 10px; }
+.input {
+  flex: 1; height: 40px; padding: 0 12px;
+  border-radius: 8px; border: 1px solid var(--border);
+  background: #141a21; color: var(--text);
+}
+.input::placeholder { color: #6b7785; }
+
+.btn {
+  border: none; outline: none; height: 40px; padding: 0 16px;
+  border-radius: 8px; font-weight: 700; cursor: pointer;
+}
+.btn.primary { background: var(--primary); color: white; transition: background .2s ease; }
+.btn.primary:hover { background: #2267d9; }
+.btn.link { background: transparent; color: var(--primary); }
+
+.loading { display: flex; align-items: center; gap: 10px; }
+.loading-url { color: var(--muted); font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spinner { width: 24px; height: 24px; border: 3px solid #36557a; border-top-color: var(--primary); border-radius: 50%; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.result-card { border-radius: 10px; padding: 12px; background: #162016; border: 1px solid #203320; }
+.result-card.safe { background: #122815; border-color: #1f4e26; }
+.result-card.suspicious { background: #271f10; border-color: #4b3b1b; }
+.result-card.danger { background: #2a1414; border-color: #5a2626; }
+.result-header { display: flex; align-items: center; gap: 8px; }
+.result-icon { width: 18px; height: 18px; border-radius: 50%; }
+.result-icon.safe { background: var(--success); }
+.result-icon.suspicious { background: var(--warning); }
+.result-icon.danger { background: var(--danger); }
+.result-title { margin: 0; font-size: 16px; font-weight: 700; }
+.score-wrap { margin: 8px 0; }
+.score { display: inline-block; font-weight: 800; font-size: 24px; }
+.score.safe { color: var(--success); }
+.score.suspicious { color: var(--warning); }
+.score.danger { color: var(--danger); }
+.result-detail { margin: 6px 0 0 0; color: var(--muted); font-size: 13px; }
+.actions { margin-top: 10px; display: flex; justify-content: flex-start; }
+
+.footer { margin-top: 16px; color: var(--muted); font-size: 12px; text-align: center; }
+
+@media (max-width: 560px) {
+  .container { padding: 16px; }
+  .brand-title { font-size: 16px; }
+}
